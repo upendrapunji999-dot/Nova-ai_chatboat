@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI - Your Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d1b;
+ color:white;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:15px;
+}
+.app{
+ width:100%;max-width:500px;
+ height:90vh;max-height:750px;
+ background:#111a2d;
+ border:1px solid #263d60;
+ border-radius:20px;
+ display:flex;flex-direction:column;
+ overflow:hidden;
+}
+header{
+ padding:22px;
+ background:#14243c;
+ border-bottom:1px solid #263d60;
+}
+h1{margin:0;color:#55d9ff;letter-spacing:3px}
+header p{margin:7px 0 0;color:#a8bad0;font-size:13px}
+#chat{
+ flex:1;overflow-y:auto;
+ padding:18px;
+ display:flex;flex-direction:column;gap:14px;
+}
+.msg{
+ max-width:85%;padding:12px 15px;
+ border-radius:15px;line-height:1.5;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.bot{background:#203653;align-self:flex-start}
+.user{background:#087eaa;align-self:flex-end}
+form{
+ display:flex;gap:8px;padding:14px;
+ background:#14243c;
+}
+input{
+ min-width:0;flex:1;padding:13px;
+ border:1px solid #395779;
+ border-radius:12px;background:#091426;
+ color:white;font-size:15px;
+}
+button{
+ padding:12px 17px;border:0;
+ border-radius:12px;background:#16b9e9;
+ color:#07111d;font-weight:bold;
+}
+#clear{
+ margin:0 14px 12px;
+ background:#263c59;color:white;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>NOVA AI</h1>
+<p>✦ Your personal AI assistant</p>
+</header>
+
+<div id="chat" aria-live="polite">
+<div class="msg bot">
+Hello! I'm NOVA AI. 👋
+
+I'm your personal assistant.
+Ask me something to get started!
+</div>
+</div>
+
+<form id="form">
+<input id="question" placeholder="Ask NOVA anything..." autocomplete="off">
+<button type="submit">Send</button>
+</form>
+<button id="clear" type="button">Clear Chat</button>
+</div>
+
+<script>
+const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const input=document.getElementById("question");
+
+function message(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function reply(q){
+ const text=q.toLowerCase();
+
+ if(text.includes("hello")||text.includes("hi"))
+ return "Hello! Welcome to NOVA AI. How can I help you?";
+
+ if(text.includes("your name"))
+ return "I'm NOVA AI, your personal assistant!";
+
+ if(text.includes("who created you"))
+ return "I was created as your first AI chatbot website project!";
+
+ if(text.includes("time"))
+ return "The current time is "+new Date().toLocaleTimeString();
+
+ if(text.includes("date"))
+ return "Today's date is "+new Date().toLocaleDateString();
+
+ if(text.includes("math")||text.includes("calculate"))
+ return "I can help with basic calculations in a future version. Tell me what you want to learn!";
+
+ if(text.includes("thank"))
+ return "You're welcome! Happy to help. 😊";
+
+ return "That's an interesting question! I'm currently a demo chatbot, so I don't have a connected AI model yet. We'll upgrade me with real AI in a future version.";
+}
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ const q=input.value.trim();
+ if(!q)return;
+ message(q,"user");
+ input.value="";
+ setTimeout(()=>message(reply(q),"bot"),300);
+});
+
+document.getElementById("clear").addEventListener("click",()=>{
+ chat.innerHTML="";
+ message("Chat cleared! What would you like to ask?","bot");
+});
+</script>
+</body>
+</html>
